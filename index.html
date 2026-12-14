@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f2024" />
+    <title>AI 비서실</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ① 로그인 게이트 -->
+    <section id="login-view" class="view login-view">
+      <div class="login-card">
+        <div class="login-mark" aria-hidden="true">🏛️</div>
+        <h1>AI 비서실</h1>
+        <p class="lead">나 · 메타 뮤즈 · 피클 AI가 같은 방에서 답하는 대시보드</p>
+        <div id="gsi-button" class="gsi-slot"></div>
+        <p id="login-note" class="note"></p>
+        <p id="login-error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ② 로그인 후 -->
+    <section id="app-view" class="view app-view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🏛️</span>
+          <span class="brand-text">AI 비서실</span>
+        </div>
+        <div class="me-area">
+          <span id="me-name" class="me-name"></span>
+          <button id="refresh-btn" class="icon-btn" type="button" title="새로고침">↻</button>
+          <button id="logout-btn" class="icon-btn" type="button" title="로그아웃">나가기</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="office" aria-selected="false">① 비서실 지시</button>
+        <button class="tab" role="tab" data-tab="room" aria-selected="true">② 에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <!-- ① 비서실 지시 -->
+        <section id="tab-office" class="panel hidden" role="tabpanel">
+          <form id="office-form" class="office-form">
+            <label class="field">
+              <span class="field-label">대상</span>
+              <select id="office-target">
+                <option value="muse">메타 뮤즈 (비서실 실장)</option>
+                <option value="pickle">피클 AI (내 비서)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">한 번만 물어보기</span>
+              <textarea
+                id="office-input"
+                rows="3"
+                maxlength="4000"
+                placeholder="예: 이번 주 뷰티 체험단 후보 3개만 골라 줘"
+              ></textarea>
+            </label>
+            <button id="office-send" class="primary-btn" type="submit">지시 보내기</button>
+            <p class="note">25초마다 새 답변을 확인하고, 화면에 뜨면 바로 확인(ack) 처리해요.</p>
+          </form>
+          <div id="office-list" class="office-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ② 에이전트 채팅방 -->
+        <section id="tab-room" class="panel" role="tabpanel">
+          <div class="room-toolbar">
+            <span id="room-count" class="room-count"></span>
+            <span class="room-actions">
+              <button id="room-clear" class="text-btn" type="button" title="화면에서만 정리 (서버 기록은 그대로)">정리</button>
+              <button id="room-undo" class="text-btn hidden" type="button">되돌리기</button>
+            </span>
+          </div>
+          <div id="room-list" class="room-list" aria-live="polite"></div>
+
+          <div class="composer">
+            <div class="mode-toggle" role="group" aria-label="질문 방식">
+              <button id="mode-question" class="mode-btn" type="button" data-mode="question">💬 1회 질문</button>
+              <button id="mode-meeting" class="mode-btn" type="button" data-mode="meeting">🤝 자동 회의</button>
+            </div>
+            <div id="turns-pills" class="pills hidden" role="group" aria-label="회의 턴 수">
+              <button class="pill" type="button" data-turns="4">4턴</button>
+              <button class="pill" type="button" data-turns="6">6턴</button>
+              <button class="pill" type="button" data-turns="8">8턴</button>
+            </div>
+            <div class="input-row">
+              <textarea id="room-input" rows="1" maxlength="4000"></textarea>
+              <button id="room-send" class="primary-btn" type="button">보내기</button>
+            </div>
+            <p id="room-hint" class="note"></p>
+            <p id="room-status" class="status"></p>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
